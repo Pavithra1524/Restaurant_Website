@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Restaurant | Your Orders</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <style>
+    .orders-grid{ display:grid; grid-template-columns: repeat(auto-fill,minmax(320px,1fr)); gap:16px; }
+    .order-card{ border:1px solid #eee; padding:12px; border-radius:8px; background:#fff; }
+    .order-card img{ width:100%; height:160px; object-fit:cover; border-radius:6px; }
+    .order-meta{ display:flex; justify-content:space-between; margin-top:8px; }
+    .order-items{ margin-top:8px; padding-left:16px; }
+    .empty{ text-align:center; color:#666; padding:48px 12px; }
+  </style>
+</head>
+<body style="background-color: #c9d6ff;
+              background:linear-gradient(to right,#e2e2e2,#c9d6ff);">
+  <main class="container market single">
+    <aside class="sidebar">
+      <div class="logo">
+        <img class="logo-img" src="images/foodielogo.png" alt="Foodie Hunter logo" />
+        <div class="logo-text">Harvest Soul</div>
+      </div>
+      <nav class="side-nav">
+  <a href="indexx.php" class="side-link">Home</a>
+        <a href="services.html" class="side-link">Services</a>
+        <a href="orders.html" class="side-link active">Your Orders</a>
+        <a href="cart.html" class="side-link">Cart</a>
+        <a href="about.html" class="side-link">About</a>
+        <a href="contact.html" class="side-link">Help</a>
+      </nav>
+    </aside>
+
+    <section class="section">
+        <div class="topbar">
+        <button class="pill" id="pill-address">📍 <span id="address-text">Your Address</span></button>
+        <div class="pill-row">
+          <button class="pill" id="pill-search">🔎 Search</button>
+          <a class="pill" href="cart.html" id="pill-cart">🛒 <span id="pill-cart-count">0 Items</span></a>
+          <a class="pill" href="account.php" id="pill-account">👤 Account</a>
+          <a class="btn primary" href="logout.php">Logout</a>
+        </div>
+      </div>
+      <h1>Your Orders</h1>
+      <div id="orders-root"></div>
+    </section>
+  </main>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function(){
+      const $ = (sel, ctx=document) => ctx.querySelector(sel);
+      const $$ = (sel, ctx=document) => Array.from(ctx.querySelectorAll(sel));
+      function renderOrders(){
+        const root = $('#orders-root');
+        if(!root) return;
+        const orders = JSON.parse(localStorage.getItem('orders')||'[]');
+        if(!orders || orders.length===0){ root.innerHTML = '<div class="empty">You have no orders yet.</div>'; return; }
+        const html = ['<div class="orders-grid">'];
+        orders.forEach(o => {
+          html.push(`<div class="order-card">`);
+        //   html.push(`<img src="${o.image || 'images/order-sample.png'}" alt="Order image"/>`);
+          html.push(`<div class="order-meta"><strong>Order #${o.id}</strong><span>${new Date(o.placedAt).toLocaleString()}</span></div>`);
+          html.push(`<div class="order-meta"><span>${o.items.length} items</span><strong>$${o.total.toFixed(2)}</strong></div>`);
+          html.push('<ul class="order-items">');
+          o.items.forEach(it => html.push(`<li>${it.qty} × ${it.name} — $${(it.price*it.qty).toFixed(2)}</li>`));
+          html.push('</ul>');
+          html.push('</div>');
+        });
+        html.push('</div>');
+        root.innerHTML = html.join('\n');
+      }
+      document.addEventListener('DOMContentLoaded', renderOrders);
+    })();
+  </script>
+</body>
+</html>

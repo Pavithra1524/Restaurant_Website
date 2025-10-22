@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Restaurant | Contact</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body style="background-color: #c9d6ff;
+              background:linear-gradient(to right,#e2e2e2,#c9d6ff);">
+  <main class="container market single">
+    <aside class="sidebar">
+      <div class="logo">
+        <img class="logo-img" src="images/foodielogo.png" alt="Foodie Hunter logo" />
+        <div class="logo-text">Harvest Soul</div>
+      </div>
+      <nav class="side-nav">
+  <a href="indexx.php" class="side-link active">Home</a>
+        <a href="services.html" class="side-link">Services</a>
+        <a href="orders.html" class="side-link">Your Orders</a>
+        <a href="cart.html" class="side-link">Cart</a>
+        <a href="about.html" class="side-link">About</a>
+        <a href="contact.html" class="side-link">Help</a>
+      </nav>
+    </aside>
+
+    <section class="section">
+      <div class="topbar">
+        <button class="pill" id="pill-address">📍 <span id="address-text">Your Address</span></button>
+        <div class="pill-row">
+          <button class="pill" id="pill-search">🔎 Search</button>
+          <a class="pill" href="cart.html" id="pill-cart">🛒 <span id="pill-cart-count">0 Items</span></a>
+          <a class="pill" href="account.php" id="pill-account">👤 Account</a>
+          <a class="btn primary" href="logout.php">Logout</a>
+        </div>
+      </div>
+      <h1>Contact Us</h1>
+      <div class="grid" style="grid-template-columns: 1fr 1fr; gap:24px;">
+        <div class="stack">
+          <p><strong>Phone:</strong> +91 987654321</p>
+          <p><strong>Email:</strong> hello@food.example</p>
+          <p><strong>Hours:</strong> Mon–Sun, 11:00–22:00</p>
+          <p><strong>Location:</strong> 123 Flavor Street, Taste City,Bangalore</p>
+        </div>
+        <div>
+          <form id="contact-form">
+            <div class="form-row two">
+              <div>
+                <label for="cname">Name</label>
+                <input id="cname" name="name" required />
+              </div>
+              <div>
+                <label for="cemail">Email</label>
+                <input id="cemail" name="email" type="email" required />
+              </div>
+            </div>
+            <div>
+              <label for="cmsg">Message</label>
+              <textarea id="cmsg" name="message" required></textarea>
+            </div>
+            <button class="btn primary" type="submit">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/app.js"></script>
+</>
+</html>
+
+

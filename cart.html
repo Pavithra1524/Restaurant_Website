@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Restaurant | Cart</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body style="background-color: #c9d6ff;
+              background:linear-gradient(to right,#e2e2e2,#c9d6ff);">
+  <main class="container market single">
+    <aside class="sidebar">
+      <div class="logo">
+        <img class="logo-img" src="images/foodielogo.png" alt="Foodie Hunter logo" />
+        <div class="logo-text">Harvest Soul</div>
+      </div>
+      <nav class="side-nav">
+  <a href="indexx.php" class="side-link active">Home</a>
+        <a href="services.html" class="side-link">Services</a>
+        <a href="orders.html" class="side-link">Your Orders</a>
+        <a href="cart.html" class="side-link">Cart</a>
+        <a href="about.html" class="side-link">About</a>
+        <a href="contact.html" class="side-link">Help</a>
+      </nav>
+    </aside>
+
+    <section class="section">
+      <div class="topbar">
+        <button class="pill" id="pill-address">📍 <span id="address-text">Your Address</span></button>
+        <div class="pill-row">
+          <button class="pill" id="pill-search">🔎 Search</button>
+          <a class="pill" href="cart.html" id="pill-cart">🛒 <span id="pill-cart-count">0 Items</span></a>
+          <a class="pill" href="account.php" id="pill-account">👤 Account</a>
+                      <a class="btn primary" href="logout.php">Logout</a>
+
+        </div>
+      </div>
+      <h1>Your Cart</h1>
+      <div class="grid" style="grid-template-columns: 1fr 320px; gap:20px; align-items:start;">
+        <div class="stack">
+          <table id="cart-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Price</th>
+              <th>Qty</th>
+              <th>Subtotal</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3">Total</td>
+              <td id="cart-total">0.00</td>
+              <td></td>
+            </tr>
+          </tfoot>
+          </table>
+        </div>
+        <aside class="card" id="cart-summary">
+          <div class="card-body">
+            <h3 class="center">Summary</h3>
+            <p><strong>Total Items:</strong> <span id="sum-items">0</span></p>
+            <p><strong>Total Price:</strong> <span id="sum-price">0.00</span></p>
+            <!-- <p id="sum-note" style="color:#059669">Free delivery on 40</p> -->
+            <a href="checkout.html" class="btn primary" style="width:100%;margin-top:10px;">Checkout</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
+
+

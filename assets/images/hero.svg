@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fce7e7"/>
+      <stop offset="1" stop-color="#fff4e0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="600" fill="url(#g)"/>
+  <circle cx="300" cy="300" r="220" fill="#c81e1e" opacity="0.12"/>
+  <circle cx="900" cy="320" r="180" fill="#f59e0b" opacity="0.12"/>
+  <text x="50%" y="52%" dominant-baseline="middle" text-anchor="middle" font-family="Segoe UI, Arial" font-size="64" fill="#991b1b">Delicious Food</text>
+</svg>
+
+

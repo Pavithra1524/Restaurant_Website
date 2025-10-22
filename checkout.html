@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Restaurant | Checkout</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body style="background-color: #c9d6ff;
+              background:linear-gradient(to right,#e2e2e2,#c9d6ff);">
+  <main class="container market single">
+    <aside class="sidebar">
+      <div class="logo">
+        <img class="logo-img" src="images/foodielogo.png" alt="Foodie Hunter logo" />
+        <div class="logo-text">Harvest Soul</div>
+      </div>
+      <nav class="side-nav">
+        <a href="indexx.php" class="side-link active">Home</a>
+        <a href="services.html" class="side-link">Services</a>
+        <a href="orders.html" class="side-link">Your Orders</a>
+        <a href="cart.html" class="side-link">Cart</a>
+        <a href="about.html" class="side-link">About</a>
+        <a href="contact.html" class="side-link">Help</a>
+      </nav>
+    </aside>
+
+    <section class="section">
+      <div class="topbar">
+        <button class="pill" id="pill-address">📍 <span id="address-text">Your Address</span></button>
+        <div class="pill-row">
+          <button class="pill" id="pill-search">🔎 Search</button>
+          <a class="pill" href="cart.html" id="pill-cart">🛒 <span id="pill-cart-count">0 Items</span></a>
+          <a class="pill" href="account.php" id="pill-account">👤 Account</a>
+          <a class="btn primary" href="logout.php">Logout</a>
+        </div>
+      </div>
+      <h1>Checkout</h1>
+      <div class="grid" style="grid-template-columns: 1.2fr 0.8fr; gap:24px; align-items:start;">
+        <form id="checkout-form" class="stack">
+          <div class="form-row two">
+            <div>
+              <label for="address-name">Full name</label>
+              <input id="address-name" required />
+            </div>
+            <div>
+              <label for="address-phone">Phone</label>
+              <input id="address-phone" required />
+            </div>
+          </div>
+          <div>
+            <label for="address-line">Address</label>
+            <input id="address-line" required />
+          </div>
+          <div class="form-row two">
+            <div>
+              <label for="address-city">City</label>
+              <input id="address-city" required />
+            </div>
+            
+          </div>
+
+          <button class="btn primary" type="submit">Place Order</button>
+        </form>
+
+        <aside class="card">
+          <div class="card-body">
+            <h3>Order Summary</h3>
+            <ul id="checkout-items" class="stack mt-2"></ul>
+            <p class="mt-4"><strong>Total: <span id="checkout-total">$0.00</span></strong></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  
+</body>
+
+  <!-- Payment panel (redesigned) -->
+  <div id="payment-modal" class="payment-modal" aria-hidden="true">
+    <div class="payment-panel modern">
+      <button id="pm-close" class="pm-close" aria-label="close">✕</button>
+      <header class="pm-header">
+        <div>
+          <h3>Pay Securely</h3>
+          <div class="pm-sub">Select a payment method</div>
+        </div>
+        <div class="pm-amount" id="pay-amount">$0.00</div>
+      </header>
+
+      <section class="pm-options">
+        
+        <button class="pm-option" data-method="upi" aria-pressed="false">
+          <div class="icon">@</div>
+          <div class="label">UPI</div>
+        </button>
+        <button class="pm-option active" data-method="card" aria-pressed="true">
+          <div class="icon">💳</div>
+          <div class="label">Card</div>
+        </button>
+        
+      </section>
+
+    
+
+        <div class="pm-panel" data-for="upi" style="display:none;">
+          <label>UPI ID</label>
+          <input id="upi-id" placeholder="example@upi" />
+        </div>
+
+        <div class="pm-panel" data-for="card">
+          <div class="card-grid">
+            <div>
+              <label>Card number</label>
+              <input id="card-number" inputmode="numeric" maxlength="19" placeholder="1234 5678 9012 3456" />
+            </div>
+            <div>
+              <label>Expiry (MM/YY)</label>
+              <input id="card-exp" placeholder="MM/YY" />
+            </div>
+            <div>
+              <label>CVV</label>
+              <input id="card-cvv" inputmode="numeric" maxlength="4" placeholder="***" />
+            </div>
+            <div>
+              <label>Name on card</label>
+              <input id="card-name" />
+            </div>
+          </div>
+        </div>
+
+        
+
+      <footer class="pm-actions">
+        <div class="pm-powered">Powered by <strong>PhonePe</strong></div>
+        <div>
+          <button id="pay-button" class="btn pay-btn" type="button"><span id="pay-label">Pay</span></button>
+        </div>
+      </footer>
+
+      <div id="pay-overlay" class="pay-overlay" aria-hidden="true">
+        <div class="pay-state">
+          <div class="spinner" id="pay-spinner"></div>
+          <div class="check" id="pay-check">✓</div>
+          <div class="msg" id="pay-msg">Processing...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+
+  <style>
+    /* modern payment panel styles */
+    .payment-modal{ position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:linear-gradient(180deg, rgba(3,7,18,0.55), rgba(3,7,18,0.7)); z-index:1200; }
+    .payment-modal[aria-hidden="false"]{ display:flex; }
+    .payment-panel.modern{ width:720px; max-width:94%; background:linear-gradient(180deg,#fff,#fbfbff); border-radius:14px; padding:18px; box-shadow:0 20px 40px rgba(2,6,23,0.5); position:relative; overflow:hidden; }
+    .pm-header{ display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    .pm-header h3{ margin:0 0 2px 0; }
+    .pm-sub{ color:#6b7280; font-size:13px }
+    .pm-amount{ background:linear-gradient(90deg,#7c3aed,#6d28d9); color:#fff; padding:8px 12px; border-radius:10px; font-weight:700 }
+    .pm-options{ display:flex; gap:12px; margin:14px 0; }
+    .pm-option{ flex:1; background:#fff; border:1px solid #eee; padding:12px; border-radius:10px; display:flex; gap:8px; align-items:center; cursor:pointer; transition:transform .18s ease, box-shadow .18s ease; }
+    .pm-option .icon{ font-size:22px; width:36px; height:36px; display:flex; align-items:center; justify-content:center; background:#f3f4f6; border-radius:8px }
+    .pm-option.active{ transform:translateY(-6px); box-shadow:0 12px 30px rgba(109,40,217,0.12); border-color:rgba(124,58,237,0.9); }
+    .pm-details{ background:linear-gradient(180deg,#fff,#f8fafc); padding:14px; border-radius:10px; margin-bottom:12px; }
+    .pm-panel{ min-height:76px; }
+    .qr-box{ height:120px; display:flex; align-items:center; justify-content:center; border:2px dashed #e5e7eb; border-radius:8px; color:#9ca3af }
+    .card-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .card-grid input, .pm-panel input{ width:100%; padding:8px; border-radius:8px; border:1px solid #e6e6f0 }
+    .bank-row{ display:flex; gap:8px; margin-top:8px; }
+    .bank{ padding:8px 12px; border-radius:8px; border:1px solid #eaeaf5; background:#fff; cursor:pointer }
+    .bank.active{ border-color:#7c3aed; box-shadow:0 8px 20px rgba(124,58,237,0.08) }
+    .pm-actions{ display:flex; justify-content:space-between; align-items:center; gap:12px }
+    .pm-powered{ color:#6b7280; font-size:12px }
+    .pay-btn{ background:linear-gradient(90deg,#7c3aed,#6d28d9); color:#fff; padding:10px 18px; border-radius:10px; border:none; font-weight:700 }
+
+    /* overlay state */
+    .pay-overlay{ position:absolute; inset:0; background:rgba(255,255,255,0.9); display:flex; align-items:center; justify-content:center; opacity:0; visibility:hidden; transition:opacity .18s ease; }
+    .pay-overlay[aria-hidden="false"]{ opacity:1; visibility:visible }
+    .pay-state{ text-align:center }
+    .spinner{ width:48px; height:48px; border-radius:50%; border:4px solid #eee; border-top-color:#7c3aed; animation:spin 1s linear infinite; margin:0 auto 8px }
+    @keyframes spin{ to{ transform:rotate(360deg) } }
+    .check{ font-size:44px; color:#10b981; display:none }
+    .pay-overlay.success .spinner{ display:none }
+    .pay-overlay.success .check{ display:block }
+    .muted{ color:#6b7280; font-size:13px }
+  </style>
+</html>
+
+

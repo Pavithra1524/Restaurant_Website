@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
+  <rect width="300" height="200" rx="16" fill="#ecfeff"/>
+  <circle cx="120" cy="100" r="50" fill="#06b6d4" opacity="0.15"/>
+  <circle cx="180" cy="100" r="50" fill="#84cc16" opacity="0.15"/>
+  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Segoe UI, Arial" font-size="18" fill="#0f766e">Veggie Salad</text>
+</svg>
+
+

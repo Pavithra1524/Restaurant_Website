@@ -1,0 +1,5 @@
+# Serve home.html as the default page
+DirectoryIndex home.html index.php indexx.php index.html
+
+# Optional: prevent directory listing
+Options -Indexes
